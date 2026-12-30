@@ -4,12 +4,11 @@ import connectDB from "@/utils/dbConfig"
 import { sendEmail } from "@/utils/mailer"
 import { NextResponse } from "next/server"
 
-connectDB()
-
 export const POST = async (request, {params}) => {
-    const {id} = params
-    const {reason} = await request.json()
     try {
+        connectDB()
+        const {id} = await params
+        const {reason} = await request.json()
         const course = await Course.findById(id)
         if(!course) return NextResponse.json({message: "Course approval rejected",success: true}, {status: 200})
 

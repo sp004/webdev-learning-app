@@ -1,8 +1,8 @@
-module.exports = {  
-    transformIgnorePatterns: ['node_modules/(?!axios.*)'],
-    transform: {
-        "^.+\\.(t|j)sx?$": "ts-jest",
-        "^.+\\.(js|jsx)$": "babel-jest",
-        "\\.js$": "<rootDir>/node_modules/babel-jest"
-    },
+module.exports = {
+  testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['<rootDir>/setupTests.js'],
+  transform: {
+    '^.+\\.[jt]sx?$': 'babel-jest',
+  },
+  transformIgnorePatterns: ['/node_modules/(?!axios|query-string)/'],
 }

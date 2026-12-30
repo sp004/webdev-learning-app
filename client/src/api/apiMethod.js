@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const axiosPublic = axios.create({
-    baseURL: process.env.REACT_APP_BASE_URL,
+    baseURL: import.meta.env.REACT_APP_BASE_URL,
     headers: {
         'Access-Control-Allow-Origin': '*'
     },
@@ -9,9 +9,9 @@ export const axiosPublic = axios.create({
 })
 
 export const axiosPrivate = axios.create({
-    baseURL: process.env.REACT_APP_BASE_URL,
+    baseURL: import.meta.env.REACT_APP_BASE_URL,
     headers: {
-        'Access-Control-Allow-Origin': `${process.env.REACT_APP_CLIENT_URL}`
+        'Access-Control-Allow-Origin': `${import.meta.env.REACT_APP_CLIENT_URL}`
     },
     withCredentials: true
-}) 
+})

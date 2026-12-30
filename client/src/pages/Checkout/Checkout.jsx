@@ -39,7 +39,7 @@ const Checkout = () => {
             currency: "INR",
             name: "Webdev Skool",
             description: "Course enrollment",
-            image: `https://res.cloudinary.com/${process.env.REACT_APP_CLOUD_NAME}/image/upload/v1690378768/${process.env.REACT_APP_CLOUDINARY_FOLDER_NAME}/logo_dlag0p.png`,
+            image: `https://res.cloudinary.com/${import.meta.env.REACT_APP_CLOUD_NAME}/image/upload/v1690378768/${import.meta.env.REACT_APP_CLOUDINARY_FOLDER_NAME}/logo_dlag0p.png`,
             order_id: order.id,
             handler: async function (response){
                 const {data: {paymentId, courses, status}} = await axiosPublic.post('/payment/verification', {courses: coursesToPurchase, response})

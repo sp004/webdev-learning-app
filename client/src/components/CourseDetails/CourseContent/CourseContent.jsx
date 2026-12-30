@@ -1,10 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './CourseContent.scss'
-import { Accordion, AccordionItem, AccordionItemButton, AccordionItemHeading, AccordionItemPanel } from 'react-accessible-accordion';
-import "react-accessible-accordion/dist/fancy-example.css";
 import { courseDurationFormatter } from '../../../utils/courseDurationFormatter';
 
 const CourseContent = ({course}) => {
+    const [expandedIndex, setExpandedIndex] = useState(0)
     const {hour: h, minute: m} = courseDurationFormatter(course?.courseContent)
   return (
     <div className="course-content">
@@ -17,31 +16,36 @@ const CourseContent = ({course}) => {
             </span>
         </p>
 
-        <Accordion
-            // allowMultipleExpanded={isExpanded}
-            // allowZeroExpanded={!isExpanded}
-            preExpanded={[0]}
-        >
+        <div className="course-content__accordion">
             {course?.courseContent?.map((item, i) => {
             return (
-                <AccordionItem key={i} uuid={i}>
-                    <AccordionItemHeading>
-                        <AccordionItemButton>
+                <details
+                    className="course-content__item"
+                    key={i}
+                    open={expandedIndex === i}
+                    onToggle={(event) => {
+                        if (event.currentTarget.open) {
+                            setExpandedIndex(i)
+                        } else if (expandedIndex === i) {
+                            setExpandedIndex(null)
+                        }
+                    }}
+                >
+                    <summary className="course-content__item-button">
                         <span style={{ textTransform: "capitalize", fontWeight: "bold" }}>
                             {item.lecture}
                         </span>
                         <span style={{float: 'right'}}>
                             {item.duration} minutes
                         </span>
-                        </AccordionItemButton>
-                    </AccordionItemHeading>
-                    <AccordionItemPanel key={i} className="space-bw">
+                    </summary>
+                    <div className="space-bw">
                     <p style={{padding: '8px 2rem'}}>{item.discussion}</p>
-                    </AccordionItemPanel>
-                </AccordionItem>
+                    </div>
+                </details>
             );
             })}
-        </Accordion>
+        </div>
     </div>
   )
 }

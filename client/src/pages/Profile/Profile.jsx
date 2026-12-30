@@ -65,10 +65,10 @@ const Profile = () => {
       if (avatar && (avatar.type === "image/jpeg" || avatar.type === "image/png" || avatar.type === "image/jpg")) {
         const image = new FormData();
         image.append("file", data?.avatar[0]);
-        image.append("upload_preset", process.env.REACT_APP_UPLOAD_PRESET);
+        image.append("upload_preset", import.meta.env.REACT_APP_UPLOAD_PRESET);
 
         //save image to cloudinary
-        const res = await axios.post(`https://api.cloudinary.com/v1_1/${process.env.REACT_APP_CLOUD_NAME}/image/upload?folder=${process.env.REACT_APP_CLOUDINARY_FOLDER_NAME}`, image);
+        const res = await axios.post(`https://api.cloudinary.com/v1_1/${import.meta.env.REACT_APP_CLOUD_NAME}/image/upload?folder=${import.meta.env.REACT_APP_CLOUDINARY_FOLDER_NAME}`, image);
         imgUrl = res?.data?.url?.toString();
       }
 

@@ -4,6 +4,8 @@ import Image from 'next/image'
 import './PendingApproval.scss'
 import Link from 'next/link'
 
+export const dynamic = 'force-dynamic'
+
 const getUnapprovedCourses = async () => {
     const res = await fetch(`${process.env.NEXTAUTH_URL}/api/courses`, {cache: 'no-cache'})
     // console.log(res)

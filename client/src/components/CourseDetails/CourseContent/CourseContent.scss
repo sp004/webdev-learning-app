@@ -1,0 +1,15 @@
+.course-content__item {
+  border-bottom: 1px solid #dedede;
+}
+
+.course-content__item-button {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding: 1rem;
+}
+
+.course-content__item-button::-webkit-details-marker {
+  display: none;
+}

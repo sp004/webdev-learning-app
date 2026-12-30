@@ -3,13 +3,11 @@ import User from "@/model/User";
 import connectDB from "@/utils/dbConfig";
 import { NextResponse } from "next/server"
 
-connectDB();
-
 export const GET = async () => {
     try {
+        connectDB();
         const courses = await Course.find({approved: 'no'})
         const instructor = await Promise.all(courses.map(item => User.findById(item?._doc?.createdBy))) 
-
         const resultedCourses = courses.map((c, i) => ({
             ...c._doc, 
             instructor: instructor[i]?.fullName, 

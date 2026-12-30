@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import AdminAction from "@/components/AdminAction/AdminAction";
 import "./CourseDetails.scss";
 
+export const dynamic = 'force-dynamic'
+
 async function getCourse(id) {
   console.log(id);
   const res = await fetch(`${process.env.NEXTAUTH_URL}/api/course/${id}`, {
@@ -19,7 +21,8 @@ async function getCourse(id) {
 }
 
 export async function generateMetadata({ params }) {
-  const course = await getCourse(params?.id);
+  const { id } = await params;
+  const course = await getCourse(id);
   return {
     title: course?.title || "No Course found",
     description: course?.description,
@@ -27,7 +30,8 @@ export async function generateMetadata({ params }) {
 }
 
 const CoursePage = async ({ params }) => {
-  const course = await getCourse(params.id);
+  const { id } = await params;
+  const course = await getCourse(id);
   if (!course) {
     return <p className="loader">No course found!!!</p>;
   }
@@ -81,7 +85,7 @@ const CoursePage = async ({ params }) => {
           </video>
         </div>
 
-        <AdminAction id={params?.id} />
+        <AdminAction id={id} />
       </div>
     </section>
   );

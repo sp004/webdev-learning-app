@@ -66,7 +66,7 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <Toaster />
-      <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}>
+      <GoogleOAuthProvider clientId={import.meta.env.REACT_APP_GOOGLE_CLIENT_ID}>
         <Suspense fallback={<Loader />}>
           <Routes>
             <Route path='/' element={<Layout />}>

@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from "react";
-import "react-accessible-accordion/dist/fancy-example.css";
 import { CourseDetailsHeader, MeetYourInstructor, Reviews, CourseAction, CourseContent, Feedback, CourseThumbnail, CourseActionInfo, CoursePurchaseAction } from "../../components";
 import { useLocation } from "react-router-dom";
 import { useDispatch} from "react-redux";

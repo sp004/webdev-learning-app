@@ -71,7 +71,7 @@ app.use('/api/cart', cartRouter)
 app.use('/api/wishlist', wishlistRouter)
 app.use('/api/payment', checkoutRouter)
 
-app.get('*', (req, res) => res.send('Page not found'))
+app.use((req, res) => res.send('Page not found'))
 
 app.use((err, req, res, next) => {
     console.log("error: ", err)
